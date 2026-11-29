@@ -1,6 +1,6 @@
 # Yomi-Game-Mod-Fix
 
-Bộ công cụ **sửa mod 3Dmigoto** (Genshin Impact / GIMI…) và **công cụ skin GTA V**, viết lại bằng C++ thuần (Win32, Windows 7+), dùng trực tiếp trong **[Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode)** từ bản **0.0.5** (*trang game → Công cụ sửa mod*).
+Bộ công cụ **sửa mod 3Dmigoto** (Genshin Impact / GIMI…) và **công cụ skin GTA V**, viết lại bằng C++ thuần (Win32, Windows 7+), dùng trực tiếp trong **[Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode)** từ bản **[0.0.5.1](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/tag/v0.0.5.1)** (*trang game → Công cụ sửa mod*).
 
 Thay cho các công cụ Python/Qt/.NET riêng lẻ, mỗi bản 8–50 MB, toàn bộ phần sửa mod ở đây gói gọn trong một tệp [`src/gbtools.cpp`](src/gbtools.cpp) (~40 KB mã nguồn), không cần Python, không dùng regex. Tệp này chỉ sửa đúng các dòng cần sửa, mọi byte còn lại giữ nguyên.
 
@@ -46,7 +46,7 @@ Bốn trình quản lý mod đầy đủ (ARG, Mod Manager Pro, FlairX, EMMM) l�
 clang++ -std=c++17 -Itests -Isrc tests/linux_harness.cpp src/gbtools.cpp -o t && ./t   # tests/windows.h = Win32 giả lập
 ```
 
-Trong ứng dụng, `YomiGameModLauncher.exe --selftest` gọi `SelftestGbTools()`.
+Trong ứng dụng, `YomiGameModLauncher.exe --selftest` gọi `SelftestGbTools()` — bản 0.0.5.1: 74/74 mục trên x64 và x86 (12 mục công cụ sửa mod + 2 mục AddedPeds).
 
 ## Không tích hợp
 
