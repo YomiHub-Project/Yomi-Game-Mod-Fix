@@ -25,3 +25,4 @@ HANDLE FindFirstFileW(const wchar_t*, WIN32_FIND_DATAW*); BOOL FindNextFileW(HAN
 BOOL GetFileAttributesExW(const wchar_t*, int, void*); void GetLocalTime(SYSTEMTIME*); BOOL MoveFileW(const wchar_t*, const wchar_t*);
 BOOL MoveFileExW(const wchar_t*, const wchar_t*, DWORD); DWORD GetTempPathW(DWORD, wchar_t*); DWORD GetCurrentProcessId();
 template<size_t N, class... A> int swprintf_s(wchar_t (&b)[N], const wchar_t* f, A... a){ return swprintf(b, N, f, a...); }
+inline long InterlockedIncrement(volatile long* p){ return ++*p; }

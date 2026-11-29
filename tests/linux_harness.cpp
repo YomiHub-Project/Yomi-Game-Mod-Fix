@@ -40,8 +40,8 @@ HANDLE FindFirstFileW(const wchar_t* pat, WIN32_FIND_DATAW* fd){ std::string p=U
 BOOL FindNextFileW(HANDLE hh, WIN32_FIND_DATAW* fd){ auto* h=(FH*)hh; dirent* e=readdir(h->d); if(!e) return 0; std::wstring n=Utf8ToW(e->d_name); wcsncpy(fd->cFileName,n.c_str(),MAX_PATH); struct stat st; stat((h->dir+"/"+e->d_name).c_str(),&st); fd->dwFileAttributes=S_ISDIR(st.st_mode)?FILE_ATTRIBUTE_DIRECTORY:0; return 1; }
 BOOL FindClose(HANDLE hh){ auto* h=(FH*)hh; closedir(h->d); delete h; return 1; }
 BOOL GetFileAttributesExW(const wchar_t* p, int, void* out){ struct stat st; if(stat(U(p).c_str(),&st)) return 0; auto* a=(WIN32_FILE_ATTRIBUTE_DATA*)out; a->dwFileAttributes=S_ISDIR(st.st_mode)?FILE_ATTRIBUTE_DIRECTORY:0; a->nFileSizeLow=(DWORD)st.st_size; a->nFileSizeHigh=0; return 1; }
-static int g_sec=0;
-void GetLocalTime(SYSTEMTIME* s){ time_t t=time(nullptr)+g_sec++; tm* m=localtime(&t); s->wYear=m->tm_year+1900; s->wMonth=m->tm_mon+1; s->wDay=m->tm_mday; s->wHour=m->tm_hour; s->wMinute=m->tm_min; s->wSecond=m->tm_sec; }
+static int g_sec=0; static bool g_frozen=true;
+void GetLocalTime(SYSTEMTIME* s){ time_t t=time(nullptr)+(g_frozen?0:g_sec++); tm* m=localtime(&t); s->wYear=m->tm_year+1900; s->wMonth=m->tm_mon+1; s->wDay=m->tm_mday; s->wHour=m->tm_hour; s->wMinute=m->tm_min; s->wSecond=m->tm_sec; s->wMilliseconds=0; }
 BOOL MoveFileW(const wchar_t* a, const wchar_t* b){ return rename(U(a).c_str(),U(b).c_str())==0; }
 BOOL MoveFileExW(const wchar_t* a, const wchar_t* b, DWORD){ return MoveFileW(a,b); }
 DWORD GetTempPathW(DWORD n, wchar_t* b){ wcsncpy(b,L"/tmp/",n); return 5; }

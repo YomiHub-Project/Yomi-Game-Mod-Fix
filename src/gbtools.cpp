@@ -189,9 +189,18 @@ void CollectInis(const std::wstring& root, const std::wstring& rel, std::vector<
     FindClose(h);
     std::sort(out.begin(), out.end());
 }
+// Unique, chronologically sortable batch name: several fixes can run in the same second (selftest, quick clicks).
 std::wstring BatchStamp() {
-    SYSTEMTIME st; GetLocalTime(&st); wchar_t b[32];
-    swprintf_s(b, L"%04u%02u%02u-%02u%02u%02u", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond); return b;
+    static LONG seq = 0;
+    SYSTEMTIME st; GetLocalTime(&st); wchar_t b[48];
+    swprintf_s(b, L"%04u%02u%02u-%02u%02u%02u-%03u-%04ld", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond,
+               st.wMilliseconds, (long)(InterlockedIncrement(&seq) % 10000));
+    return b;
+}
+std::wstring NewBatchDir(const std::wstring& root) {
+    std::wstring base = JoinPath(JoinPath(root, L"_yomi_fix_backup"), BatchStamp()), dir = base;
+    for (int i = 1; PathExists(dir) && i < 1000; ++i) dir = base + L"-" + std::to_wstring(i);
+    return dir;
 }
 std::wstring W(const std::string& s) { return Utf8ToW(s); }
 void AddNote(ModFixReport& rep, const std::wstring& rel, const std::wstring& txt) { rep.notes.push_back(rel.empty() ? txt : rel + L": " + txt); }
@@ -199,7 +208,7 @@ void AddNote(ModFixReport& rep, const std::wstring& rel, const std::wstring& txt
 // Writes all changed files after backing up the originals (one batch for the whole operation).
 bool CommitFiles(const std::wstring& modDir, const std::vector<std::pair<Ini*, std::vector<std::string>>>& changed, ModFixReport& rep, std::wstring& err) {
     if (changed.empty()) return true;
-    std::wstring batch = JoinPath(JoinPath(modDir, L"_yomi_fix_backup"), BatchStamp());
+    std::wstring batch = NewBatchDir(modDir);
     for (auto& c : changed) {
         std::wstring dst = JoinPath(batch, c.first->rel);
         if (!EnsureDir(ParentOf(dst)) || !WriteFileBytes(dst, c.first->raw)) { err = L"Không sao lưu được " + c.first->rel; return false; }
@@ -590,7 +599,7 @@ bool MergeSkinsIntoMaster(const std::wstring& masterIni, const std::vector<std::
     out += "; ==== YomiMerge body ====\n" + oldBody + body;
     if (preview) { rep.filesChanged = (int)newInis.size() + 1; return true; }
     // backup originals (+ old master), write master, disable children
-    std::wstring batch = JoinPath(JoinPath(masterDir, L"_yomi_fix_backup"), BatchStamp()); std::string list;
+    std::wstring batch = NewBatchDir(masterDir); std::string list;
     for (auto& d : kids) { std::wstring dst = JoinPath(batch, d.rel); EnsureDir(ParentOf(dst)); WriteFileBytes(dst, d.raw); list += WToUtf8(d.rel) + "\n"; }
     if (exists) { std::wstring mrel = FileNameOf(masterIni); WriteFileBytes(JoinPath(batch, mrel), master); list += WToUtf8(mrel) + "\n"; }
     WriteFileBytes(JoinPath(batch, L"_files.txt"), list);

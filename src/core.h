@@ -23,7 +23,7 @@
 #include <map>
 #include <functional>
 
-#define YOMI_VERSION      L"0.0.5"
+#define YOMI_VERSION      L"0.0.5.1"   // 0.0.5.1 (29/11/2026): GameBanana mod-fix tools (gbtools.cpp, Yomi-Game-Mod-Fix), mod manager batch/update features
 #define YOMI_APP_NAME     L"Yomi-Game Mod Launcher"
 #define YOMI_REPO_OWNER   L"YomiHub-Project"
 #define YOMI_REPO_NAME    L"Yomi-Game-Mode"
