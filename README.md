@@ -42,7 +42,7 @@ Bốn trình quản lý mod đầy đủ (ARG, Mod Manager Pro, FlairX, EMMM) l�
 ## Kiểm thử
 
 ```sh
-# Linux: kiểm tra logic bằng Win32 giả lập (13 mục)
+# Linux: kiểm tra logic bằng Win32 giả lập (14 mục)
 clang++ -std=c++17 -Itests -Isrc tests/linux_harness.cpp src/gbtools.cpp -o t && ./t   # tests/windows.h = Win32 giả lập
 ```
 

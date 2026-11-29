@@ -428,10 +428,10 @@ bool RunModFix(const GameDef& g, const std::wstring& modDir, ModFixKind kind, bo
             break;
         case ModFixKind::Slot57:
         case ModFixKind::Slot57Undo: {
-            bool marked = !d.lines.empty() && d.lines[0].rfind("; YomiFix57", 0) == 0;
-            bool legacyMark = Lower(d.raw).find("57fix") != std::string::npos && !marked;
-            if (kind == ModFixKind::Slot57 && (marked || legacyMark)) { AddNote(rep, d.rel, L"đã sửa 5.7 trước đó — bỏ qua"); break; }
-            if (kind == ModFixKind::Slot57Undo && !marked) { if (legacyMark) AddNote(rep, d.rel, L"được sửa bằng 57fix gốc — dùng bản undo gốc hoặc khôi phục .txt"); break; }
+            // markers: ours "; YomiFix57..." or the original 57fix ";5.7modified" (GB 20070) — both are undone the same way
+            bool marked = !d.lines.empty() && (d.lines[0].rfind("; YomiFix57", 0) == 0 || Trim(d.lines[0]) == ";5.7modified");
+            if (kind == ModFixKind::Slot57 && marked) { AddNote(rep, d.rel, L"đã sửa 5.7 trước đó — bỏ qua"); break; }
+            if (kind == ModFixKind::Slot57Undo && !marked) break;
             static const int fwd[3] = { 6, 0, 1 };
             for (auto& s : d.secs) {
                 if (s.key.rfind("textureoverride", 0) != 0 && s.key.rfind("commandlist", 0) != 0) continue;
@@ -693,6 +693,12 @@ int SelftestGbTools(std::vector<std::wstring>& lines) {
     check(ok && after.rfind("; YomiFix57", 0) == 0 && after.find("ps-t6 = ResourceLaylaHeadNormalMap") != std::string::npos && after.find("ps-t1 = ResourceLaylaHeadLightMap") != std::string::npos, L"gbtools 5.7 remap + marker");
     ok = RunModFix(g, mod, ModFixKind::Slot57Undo, false, rep, err); std::string undone; ReadFileBytes(iniPath, undone);
     check(ok && undone.find("YomiFix57") == std::string::npos && undone.find("ps-t0 = ResourceLaylaHeadNormalMap") != std::string::npos && undone.find("ps-t2 = ResourceLaylaHeadLightMap") != std::string::npos, L"gbtools 5.7 undo");
+    {   // a mod fixed by the original 57fix.py (";5.7modified" marker) can be undone too
+        std::wstring legacy = JoinPath(root, L"Legacy57"); EnsureDir(legacy);
+        WriteFileBytes(JoinPath(legacy, L"m.ini"), ";5.7modified\n[TextureOverrideX]\nps-t6 = ResourceXNormalMap\nps-t0 = ResourceXDiffuse\nps-t1 = ResourceXLightMap\nps-t10 = ResourceY\n");
+        ModFixReport r2; bool ok2 = RunModFix(g, legacy, ModFixKind::Slot57Undo, false, r2, err); std::string u; ReadFileBytes(JoinPath(legacy, L"m.ini"), u);
+        check(ok2 && u == "[TextureOverrideX]\nps-t0 = ResourceXNormalMap\nps-t1 = ResourceXDiffuse\nps-t2 = ResourceXLightMap\nps-t10 = ResourceY\n", L"gbtools undo of original 57fix (;5.7modified), ps-t10 untouched");
+    }
     for (int i = 0; i < 3; ++i) RollbackModFix(mod, err);   // undo, 5.7, face
     ok = RollbackModFix(mod, err); ReadFileBytes(iniPath, after);
     check(ok && after == ini, L"gbtools rollback chain restores the original bytes");
