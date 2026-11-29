@@ -550,6 +550,7 @@ enum class ModFixKind {
     FaceFix,        // GB 21052 Face Fix (Sanddino) + ORFix Repair FACE-*: face Diffuse via "this =", stop makeup vanishing/rings
     Slot57,         // GB 20070 GI 5.7 fix (ZaRe4p3r): ps-t0/t1/t2 -> ps-t6/t0/t1 in texture sections; marker line keeps it idempotent
     Slot57Undo,     //   undo of Slot57 (only files carrying the Yomi/57fix marker)
+    Gi72,           // 0.0.7: GB 16433 "7.2 Fix All Character Mods" (SilentNightSound/Gustav0_) - GI mods 3.0..5.5
     Gi41            // 0.0.6: GB 14912 "4.1 Fix All Character Mods" (SilentNightSound v2.6) - old -> 4.1 hashes (Genshin only)
 };
 struct ModFixChange { std::wstring file /* relative to modDir */; int line = 0; std::wstring ruleId, before, after; };

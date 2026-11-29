@@ -45,6 +45,7 @@ static int g_sec=0; static bool g_frozen=true;
 void GetLocalTime(SYSTEMTIME* s){ time_t t=time(nullptr)+(g_frozen?0:g_sec++); tm* m=localtime(&t); s->wYear=m->tm_year+1900; s->wMonth=m->tm_mon+1; s->wDay=m->tm_mday; s->wHour=m->tm_hour; s->wMinute=m->tm_min; s->wSecond=m->tm_sec; s->wMilliseconds=0; }
 BOOL MoveFileW(const wchar_t* a, const wchar_t* b){ return rename(U(a).c_str(),U(b).c_str())==0; }
 BOOL MoveFileExW(const wchar_t* a, const wchar_t* b, DWORD){ return MoveFileW(a,b); }
+BOOL DeleteFileW(const wchar_t* p){ return remove(U(p).c_str())==0; }
 DWORD GetTempPathW(DWORD n, wchar_t* b){ wcsncpy(b,L"/tmp/",n); return 5; }
 DWORD GetCurrentProcessId(){ return (DWORD)getpid(); }
 int main(){ std::vector<std::wstring> lines; int f=SelftestGbTools(lines); for(auto& l:lines) std::wcout<<l<<L"\n"; std::wcout<<L"failures="<<f<<L"\n"; return f; }

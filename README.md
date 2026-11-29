@@ -1,6 +1,6 @@
 # Yomi-Game-Mod-Fix
 
-Bộ công cụ **sửa mod 3Dmigoto** (Genshin Impact / GIMI…) và **công cụ skin GTA V**, viết lại bằng C++ thuần (Win32, Windows 7+), dùng trực tiếp trong **[Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode)** từ bản **[0.0.5.1](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/tag/v0.0.5.1)** (0.0.6 thêm 6 công cụ) (*trang game → Công cụ sửa mod*).
+Bộ công cụ **sửa mod 3Dmigoto** (Genshin Impact / GIMI…) và **công cụ skin GTA V**, viết lại bằng C++ thuần (Win32, Windows 7+), dùng trực tiếp trong **[Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode)** từ bản **[0.0.5.1](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/tag/v0.0.5.1)** (0.0.6 thêm 6 công cụ, **0.0.7** thêm GB 16433 và GB 23016) (*trang game → Công cụ sửa mod*).
 
 Thay cho các công cụ Python/Qt/.NET riêng lẻ, mỗi bản 8–50 MB, toàn bộ phần sửa mod ở đây gói gọn trong một tệp [`src/gbtools.cpp`](src/gbtools.cpp) (~40 KB mã nguồn), không cần Python, không dùng regex. Tệp này chỉ sửa đúng các dòng cần sửa, mọi byte còn lại giữ nguyên.
 
@@ -26,10 +26,23 @@ Chủ dự án xác nhận ngày 29/11/2026 rằng các tác giả đã đồng 
 | [15208](https://gamebanana.com/tools/15208) | 3DMigoto GIMI Launcher+ — **0.0.6** | KawaiiBiscuit | Yomi: ứng dụng chạy kèm game (`hmm.cpp`) |
 | [16627](https://gamebanana.com/tools/16627) | QuickModStarter — **0.0.6** | reynal.ivan | Yomi: Khởi chạy + Mod, bỏ qua app đang chạy |
 | [19615](https://gamebanana.com/tools/19615) | Run 3dmigoto and Genshin in one click (GPL v3) — **0.0.6** | usio0 | Yomi: lối tắt không UAC (Task Scheduler) |
+| [16433](https://gamebanana.com/tools/16433) | 7.2 Fix All Character Mods! — **0.0.7** | Gustav0, LeoTorreZ, SilentNightSound | `ModFixKind::Gi72` (bảng `src/gi72_table.inc`, ánh xạ lại VG `*blend*.buf`) |
+| [23016](https://gamebanana.com/tools/23016) | Arknights download tool — **0.0.7** | zzninj4 | Yomi: `SaveModPageExtras` (preview + `source_url.txt` cho mọi mod tải về) |
 | LeoTools | ORFix.ini 0.9.21 (MPL-2.0) | leotorrez & AGMG | [`tools/ORFix/`](tools/ORFix/) — `EnsureORFixLibrary` |
 | gta5-mods | AddedPeds Generator & Importer for Simple Trainer | DeathOverload | `GenerateAddedPeds`, `ImportAddedPeds` |
 
 Bốn trình quản lý mod đầy đủ (ARG, Mod Manager Pro, FlairX, EMMM) là ứng dụng riêng nặng 14–136 MB và không công bố mã nguồn (trừ FlairX). Vì vậy chúng không được nhúng vào app: các tính năng hay được làm lại trong Yomi, còn bản gốc được tải theo yêu cầu từ GameBanana.
+
+## Phân loại theo game (0.0.7)
+
+| Game | Công cụ dùng được |
+|---|---|
+| Genshin Impact | 25017 ORFix Repair, 21138 ORFix nhiều toggle, 21052 Face Fix, 20070 sửa 5.7 / hoàn tác, 14912 sửa 4.1, **16433 sửa 7.2**, 18776 gộp skin, 15928 gộp giữ trong suốt, 16145 NSFW ON/OFF, 17415 In-Game Mod Manager, 15208/16627/19615 khởi chạy, LeoTools ORFix.ini |
+| Honkai Impact 3rd, Honkai: Star Rail, Zenless Zone Zero | ORFix/NNFix (25017) + ORFix.ini, gộp skin (18776/15928), quản lý mod (24597, 22534, 20342), khởi chạy kèm (15208/16627) |
+| Wuthering Waves, Arknights: Endfield, Tower of Fantasy | gộp skin (18776/15928), quản lý mod; Endfield: **23016** cách lưu mod tải về |
+| Blue Archive, Punishing: Gray Raven, Aether Gazer, The Seven Deadly Sins | (mod asset — không dùng công cụ sửa .ini) cách lưu mod tải về (23016) |
+| Grand Theft Auto V | AddedPeds Generator & Importer (gta5-mods, DeathOverload) |
+| Mọi game | **23016**: `preview` + `source_url.txt` khi tải mod trong app |
 
 ## Cách hoạt động
 
@@ -43,6 +56,7 @@ Bốn trình quản lý mod đầy đủ (ARG, Mod Manager Pro, FlairX, EMMM) l�
 - **Face Fix**: trong section mặt, `ps-t0 = ResourceX` → `this = ResourceX`.
 - **Sửa 5.7**: `ps-t0/1/2` → `ps-t6/0/1`, kèm dòng đánh dấu `; YomiFix57` để hoàn tác chính xác.
 - **Gộp skin**: mỗi skin con được đổi tên section (`_YS<n>`), đổi tên biến (`$x_ys<n>`) và thêm tiền tố thư mục vào đường dẫn texture. Phần thân của `TextureOverride` được bọc trong `if $swapvar == n`; master có `[KeySwap]` để đổi skin; `.ini` con được đổi tên thành `DISABLED_…`.
+- **7.2 Fix (0.0.7, GB 16433)**: theo thứ tự 4.1 → ánh xạ lại vertex group các tệp `*blend*.buf` cạnh `.ini` khi gặp hash kích hoạt (bản ghi 32 byte: 4 trọng số float + 4 chỉ số uint32, chỉ đổi chỉ số có trọng số ≠ 0) → 4.3 → 4.4–4.7 → 5.4 → 7.2; trong mỗi nhóm, cặp `cũ == mới` đã có trong tệp nghĩa là "đã cập nhật" và dừng nhóm đó.
 - **4.1 Fix (0.0.6)**: nếu `.ini` chứa hash draw VB cũ (hoặc hash position) của nhân vật có trong bảng, thêm `[TextureOverride41FixVertexLimitRaise<n>] hash = <mới>`; đã có hash mới thì bỏ qua.
 - **NSFW ON/OFF (0.0.6)**: nhân đôi `[KeySwap]` thành khối OFF (`$\NSFWtoggle\nsfw == 0`, chỉ skin an toàn) và ON (tất cả skin), thêm reset trong `[Present]` khi đang ở skin NSFW mà tắt NSFW.
 - **GTA V AddedPeds**: CSV → `[AddedPeds]` (cho ra kết quả giống hệt `.bat` gốc), rồi thay mục `[AddedPeds]` trong `trainerv.ini` (có sao lưu `.yomi.bak`). Chỉ là danh sách ped/skin.
