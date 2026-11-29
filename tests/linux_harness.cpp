@@ -29,7 +29,8 @@ bool IStartsWith(const std::wstring& s, const std::wstring& p){ return L_(s).rfi
 bool CopyFileReplace(const std::wstring& a, const std::wstring& b){ std::string d; return ReadFileBytes(a,d)&&WriteFileBytes(b,d); }
 bool DeleteDirRecursive(const std::wstring& d){ std::string c="rm -rf '"+U(d)+"'"; return system(c.c_str())==0; }
 std::wstring ExeDir(){ return L"/tmp/gbharness"; }
-std::wstring StorageDir(){ return L"/tmp/gbharness/storage"; }
+AppConfig& Cfg(){ static AppConfig c; return c; }
+std::wstring StorageDir(){ return Cfg().storageDir.empty() ? L"/tmp/gbharness/storage" : Cfg().storageDir; }
 std::wstring ImporterDir(const GameDef& g){ return JoinPath(JoinPath(StorageDir(), L"Importers"), g.importer); }
 std::wstring ModsDir(const GameDef& g){ return JoinPath(ImporterDir(g), L"Mods"); }
 const wchar_t* TT(const char*, const wchar_t* vi, const wchar_t*){ return vi; }
