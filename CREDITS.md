@@ -13,7 +13,7 @@ Authors, licences and how each GitHub project / software is used by **Yomi-Game 
 |---|---|---|---|---|
 | [peazip/PeaZip](https://github.com/peazip/PeaZip) | peazip | LGPL-3.0 | Đã tích hợp / Integrated | dò 7z.exe của PeaZip / detects PeaZip 7z.exe |
 | [mholt/archiver](https://github.com/mholt/archiver) | mholt | MIT | Tham khảo / Reference | nhận dạng định dạng / format detection |
-| [libarchive/libarchive](https://github.com/libarchive/libarchive) | libarchive | CC0-1.0 | Đã tích hợp / Integrated | tar.exe / tar.exe |
+| [libarchive/libarchive](https://github.com/libarchive/libarchive) | libarchive | BSD-2-Clause | Đã tích hợp / Integrated | tar.exe / tar.exe |
 | [xevrion/hatchzip](https://github.com/xevrion/hatchzip) | xevrion | Apache-2.0 | Tham khảo / Reference |  |
 | [bitcookies/winrar-keygen](https://github.com/bitcookies/winrar-keygen) | bitcookies | MIT | Không tích hợp / Not integrated | bẻ khoá bản quyền / license keygen |
 | [sarensw/MacPacker](https://github.com/sarensw/MacPacker) | sarensw | GPL-3.0 | Tham khảo / Reference |  |
