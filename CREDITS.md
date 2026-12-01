@@ -67,6 +67,11 @@ Authors, licences and how each GitHub project / software is used by **Yomi-Game 
 |---|---|---|---|---|
 | [YomiHub-Project/Yomi-Game-Mod-Fix](https://github.com/YomiHub-Project/Yomi-Game-Mod-Fix) | YomiHub-Project | GPL-3.0 | Đã tích hợp / Integrated | công cụ sửa mod (gbtools.cpp) — repo của dự án / mod fix tools (gbtools.cpp) — project repo |
 | [leotorrez/LeoTools](https://github.com/leotorrez/LeoTools) | leotorrez | MPL-2.0 | Đã tích hợp / Integrated | ORFix.ini đi kèm (tools\ORFix) / bundled ORFix.ini (tools\ORFix) |
+| [GamingFix 4.8](tools/genshin-impact/gamingfix/INFO.md) | Gustav0 (AGMG) | © AGMG | Đã tích hợp / Integrated | 0.0.9: Công cụ gốc tải từ Releases (GamingFix.exe) / 0.0.9: original tool downloaded from Releases |
+| [4.1 Fix All Character Mods V2.6 (GB 14912)](https://gamebanana.com/tools/14912) | SilentNightSound, LeoMods | Tác giả cho phép / Author permission | Đã tích hợp / Integrated | C++ (Gi41) + 0.0.9 Công cụ gốc .exe / C++ (Gi41) + 0.0.9 original .exe |
+| [7.2 Fix All Character Mods (GB 16433)](https://gamebanana.com/tools/16433) | Gustav0, LeoTorreZ, SilentNightSound | CC BY-NC-ND 4.0 | Đã tích hợp / Integrated | C++ (Gi72) + 0.0.9 Công cụ gốc .exe / C++ (Gi72) + 0.0.9 original .exe |
+| [HSR 2.0 Fix (V2-a)](tools/honkai-star-rail/hsr-fix-2.0/INFO.md) | Petrascyll | Không có LICENSE | Tham khảo / Reference | chỉ có mã Python, chạy thủ công / Python only, run manually |
+| [DirectXTex texconv.exe](https://github.com/microsoft/DirectXTex) | Microsoft | MIT | Đi kèm / Bundled | nằm trong GamingFix.exe / packed inside GamingFix.exe |
 
 ## Phần mềm đi kèm / Bundled software
 

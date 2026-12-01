@@ -1,2 +1,7 @@
-t
+build/
 *.exe
+*.rar
+*.7z
+*.dll
+__pycache__/
+# Các tệp chạy được đưa lên GitHub Releases, không commit vào git (xem tools.json)

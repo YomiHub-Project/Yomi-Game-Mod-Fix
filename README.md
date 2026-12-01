@@ -37,7 +37,8 @@ Thay cho các công cụ Python/Qt/.NET riêng lẻ, mỗi bản 8–50 MB, toà
 ### Phân loại theo game / Tools per game
 | Game | Công cụ dùng được |
 |---|---|
-| Genshin Impact | 25017 ORFix Repair, 21138 ORFix nhiều toggle, 21052 Face Fix, 20070 sửa 5.7 / hoàn tác, 14912 sửa 4.1, **16433 sửa 7.2**, 18776 gộp skin, 15928 gộp giữ trong suốt, 16145 NSFW ON/OFF, 17415 In-Game Mod Manager, 15208/16627/19615 khởi chạy, LeoTools ORFix.ini |
+| Genshin Impact | **Công cụ gốc 0.0.9: GamingFix 4.8, 4.1 Fix V2.6, 7.2 Fix (.exe)**, 25017 ORFix Repair, 21138 ORFix nhiều toggle, 21052 Face Fix, 20070 sửa 5.7 / hoàn tác, 14912 sửa 4.1, **16433 sửa 7.2**, 18776 gộp skin, 15928 gộp giữ trong suốt, 16145 NSFW ON/OFF, 17415 In-Game Mod Manager, 15208/16627/19615 khởi chạy, LeoTools ORFix.ini |
+| Honkai: Star Rail | HSR 2.0 Fix (Petrascyll, Python — chạy thủ công), các công cụ của dòng dưới |
 | Honkai Impact 3rd, Honkai: Star Rail, Zenless Zone Zero | ORFix/NNFix (25017) + ORFix.ini, gộp skin (18776/15928), quản lý mod (24597, 22534, 20342), khởi chạy kèm (15208/16627) |
 | Wuthering Waves, Arknights: Endfield, Tower of Fantasy | gộp skin (18776/15928), quản lý mod; Endfield: **23016** cách lưu mod tải về |
 | Blue Archive, Punishing: Gray Raven, Aether Gazer, The Seven Deadly Sins | (mod asset — không dùng công cụ sửa .ini) cách lưu mod tải về (23016) |
@@ -50,6 +51,8 @@ Thay cho các công cụ Python/Qt/.NET riêng lẻ, mỗi bản 8–50 MB, toà
 src/gbtools.cpp        toàn bộ công cụ sửa mod (C++17, Win32)
 src/gi41_table.inc     bảng hash 4.1 (GB 14912)     src/gi72_table.inc  bảng 7.2 (GB 16433)
 tools/ORFix/           ORFix.ini (LeoTools, MPL-2.0)
+tools/genshin-impact/  GamingFix (mã nguồn)        tools/honkai-star-rail/  HSR 2.0 Fix (Python)
+tools.json             danh mục "Công cụ gốc" cho launcher 0.0.9 (tệp .exe trên GitHub Releases)
 upstream/<id-tên>/     bản gốc + INFO.md (tác giả, giấy phép, xác nhận cho phép)
 tests/                 harness Linux (Win32 giả lập)
 ```
@@ -82,6 +85,8 @@ Trong launcher: trang game → **Công cụ sửa mod** (xem trước → áp d�
 
 ## 🚀 Phát hành / Deployment <a name = "deployment"></a>
 `src/` được biên dịch thẳng vào `YomiGameModLauncher.exe` (repo Yomi-Game-Mode); thay đổi ở đây được đồng bộ vào bản phát hành tiếp theo.
+
+**Công cụ gốc (0.0.9):** các tệp `.exe` của tác giả gốc không nằm trong git mà ở **[Releases](https://github.com/YomiHub-Project/Yomi-Game-Mod-Fix/releases)** (bản hiện tại: [`external-tools-2026.12.02`](https://github.com/YomiHub-Project/Yomi-Game-Mod-Fix/releases/tag/external-tools-2026.12.02), có `SHA256SUMS.txt`). [`tools.json`](tools.json) liệt kê tệp, SHA-256 và cách chạy; launcher tải, kiểm tra hash, sao lưu thư mục mod rồi chạy công cụ trong thư mục đó. Chi tiết và cách thêm công cụ: [`tools/README.md`](tools/README.md).
 
 ## ⛏️ Xây dựng bằng / Built Using <a name = "built_using"></a>
 - C++17, Win32 API (MSVC 2022 /MT, MinGW-w64) — không Python, không regex, không .NET.
@@ -116,6 +121,8 @@ Chủ dự án xác nhận ngày 29/11/2026 rằng các tác giả đã đồng 
 | [16433](https://gamebanana.com/tools/16433) | 7.2 Fix All Character Mods! — **0.0.7** | Gustav0, LeoTorreZ, SilentNightSound | `ModFixKind::Gi72` (bảng `src/gi72_table.inc`, ánh xạ lại VG `*blend*.buf`) |
 | [23016](https://gamebanana.com/tools/23016) | Arknights download tool — **0.0.7** | zzninj4 | Yomi: `SaveModPageExtras` (preview + `source_url.txt` cho mọi mod tải về) |
 | LeoTools | ORFix.ini 0.9.21 (MPL-2.0) | leotorrez & AGMG | [`tools/ORFix/`](tools/ORFix/) — `EnsureORFixLibrary` |
+| GameBanana (AGMG) | GamingFix 4.8 — **0.0.9** | Gustav0 | Công cụ gốc `gi-gamingfix` ([`tools/genshin-impact/gamingfix/`](tools/genshin-impact/gamingfix/)) |
+| GameBanana | HSR 2.0 Fix (V2-a) — **0.0.9** | Petrascyll | mã nguồn [`tools/honkai-star-rail/hsr-fix-2.0/`](tools/honkai-star-rail/hsr-fix-2.0/) |
 | gta5-mods | AddedPeds Generator & Importer for Simple Trainer | DeathOverload | `GenerateAddedPeds`, `ImportAddedPeds` |
 
 Bốn trình quản lý mod đầy đủ (ARG, Mod Manager Pro, FlairX, EMMM) là ứng dụng riêng nặng 14–136 MB và không công bố mã nguồn (trừ FlairX). Vì vậy chúng không được nhúng vào app: các tính năng hay được làm lại trong Yomi, còn bản gốc được tải theo yêu cầu từ GameBanana.
@@ -128,4 +135,4 @@ Danh sách đầy đủ các dự án GitHub và phần mềm liên quan: **[CRE
 - Tên, logo và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với nhà phát hành.
 
 ## Giấy phép / License
-Mã của Yomi (`src/`, `tests/`, `docs/`): **GPL-3.0** ([LICENSE](LICENSE)). `tools/ORFix/`: MPL-2.0. `upstream/<công cụ>/`: giấy phép của tác giả gốc (xem `INFO.md`).
+Mã của Yomi (`src/`, `tests/`, `docs/`): **GPL-3.0** ([LICENSE](LICENSE)). `tools/ORFix/`: MPL-2.0. `tools/genshin-impact/`, `tools/honkai-star-rail/` và tệp trên Releases: bản quyền của tác giả gốc (xem `INFO.md`). `upstream/<công cụ>/`: giấy phép của tác giả gốc (xem `INFO.md`).
