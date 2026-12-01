@@ -80,6 +80,12 @@ Trong ứng dụng, `YomiGameModLauncher.exe --selftest` gọi `SelftestGbTools(
 ## 🎈 Sử dụng / Usage <a name="usage"></a>
 Trong launcher: trang game → **Công cụ sửa mod** (xem trước → áp dụng → hoàn tác), **Sửa skin sau cập nhật game**, **Dọn & kiểm tra mod**, GTA V → **Danh sách skin cho Simple Trainer**.
 
+### Công cụ gốc chạy trong thư mục mod / Original tools run in the mod directory
+
+[Danh mục công cụ gốc](tools/README.md) ghi game, thư mục làm việc, tác giả, nguồn và trạng thái tích hợp. GamingFix và HSR 2.0 dùng thư mục làm việc hiện tại; sao lưu mod và xem hướng dẫn của tác giả trước khi dùng. Các tệp tải lên chưa được xác minh là an toàn hoặc hoạt động.
+
+The [original tool inventory](tools/README.md) lists games, working directories, authors, sources and integration status. GamingFix and HSR 2.0 use the current working directory; back up mods and consult upstream instructions. Uploaded executables have not been verified as safe or working.
+
 ## 🚀 Phát hành / Deployment <a name = "deployment"></a>
 `src/` được biên dịch thẳng vào `YomiGameModLauncher.exe` (repo Yomi-Game-Mode); thay đổi ở đây được đồng bộ vào bản phát hành tiếp theo.
 

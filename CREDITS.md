@@ -68,6 +68,16 @@ Authors, licences and how each GitHub project / software is used by **Yomi-Game 
 | [YomiHub-Project/Yomi-Game-Mod-Fix](https://github.com/YomiHub-Project/Yomi-Game-Mod-Fix) | YomiHub-Project | GPL-3.0 | Đã tích hợp / Integrated | công cụ sửa mod (gbtools.cpp) — repo của dự án / mod fix tools (gbtools.cpp) — project repo |
 | [leotorrez/LeoTools](https://github.com/leotorrez/LeoTools) | leotorrez | MPL-2.0 | Đã tích hợp / Integrated | ORFix.ini đi kèm (tools\ORFix) / bundled ORFix.ini (tools\ORFix) |
 
+## Công cụ gốc đang rà soát / Original tools under review
+
+| Công cụ / Tool | Tác giả / Author | Nguồn và giấy phép / Source and license |
+|---|---|---|
+| GaMing 4.8 Shameless Fix | Gustav0 | [GameBanana 529058](https://gamebanana.com/mods/529058), trang ghi [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
+| Another 2.0 Fix Script | Petrascyll | [GameBanana 16203](https://gamebanana.com/tools/16203), trang ghi [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
+| DirectXTex / texconv | Microsoft và cộng tác viên | [DirectXTex](https://github.com/microsoft/DirectXTex); cần xác minh nguồn và điều khoản của binary cụ thể |
+
+Thông tin trang nguồn không xác nhận tệp tải lên trùng bản gốc hoặc cho phép mọi cách phân phối. / Source-page information does not verify uploaded files against originals or permit every form of redistribution.
+
 ## Phần mềm đi kèm / Bundled software
 
 | Dự án / Project | Tác giả / Author | Giấy phép / License | Trạng thái / Status | Ghi chú / Notes |
