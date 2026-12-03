@@ -1,9 +1,9 @@
-# Tác giả & Ghi nhận / Credits — Yomi-Game-Mod-Fix
+# Tác giả & Ghi nhận / Credits
 
 Danh sách tác giả, giấy phép và mức sử dụng của các dự án GitHub và phần mềm liên quan tới **Yomi-Game Mod Launcher**.
 Authors, licences and how each GitHub project / software is used by **Yomi-Game Mod Launcher**.
 
-- Nguồn: Google Sheet "Project GitHub" (mục XXV, Rar/Zip Unpack Project, Aniyomi/Mangayomi/Nekoyomi). Giấy phép đọc từ tệp LICENSE của từng repo ngày 2026-11-30.
+- Nguồn: Google Sheet "Project GitHub" (mục XXV, Rar/Zip Unpack Project, Aniyomi/Mangayomi/Nekoyomi). Giấy phép đọc từ tệp LICENSE của từng repo ngày 2026-12-03.
 - **Đã tích hợp** = tính năng được viết lại/dùng trong app; **Tham khảo** = chỉ học ý tưởng/định dạng, không chép mã; **Không tích hợp** = loại vì an toàn (cheat, bot, tiêm DLL, can thiệp anti-cheat, bẻ khoá) hoặc không liên quan; **Đi kèm** = phát hành cùng app.
 - Tên, logo và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với các nhà phát hành game.
 
@@ -67,11 +67,14 @@ Authors, licences and how each GitHub project / software is used by **Yomi-Game 
 |---|---|---|---|---|
 | [YomiHub-Project/Yomi-Game-Mod-Fix](https://github.com/YomiHub-Project/Yomi-Game-Mod-Fix) | YomiHub-Project | GPL-3.0 | Đã tích hợp / Integrated | công cụ sửa mod (gbtools.cpp) — repo của dự án / mod fix tools (gbtools.cpp) — project repo |
 | [leotorrez/LeoTools](https://github.com/leotorrez/LeoTools) | leotorrez | MPL-2.0 | Đã tích hợp / Integrated | ORFix.ini đi kèm (tools\ORFix) / bundled ORFix.ini (tools\ORFix) |
-| [GamingFix 4.8](tools/genshin-impact/gamingfix/INFO.md) | Gustav0 (AGMG) | © AGMG — tác giả cho phép / author permission | Đã tích hợp / Integrated | 0.0.9: Công cụ gốc tải từ Releases (GamingFix.exe) / 0.0.9: original tool downloaded from Releases |
-| [4.1 Fix All Character Mods V2.6 (GB 14912)](https://gamebanana.com/tools/14912) | SilentNightSound, LeoMods | Tác giả cho phép / Author permission | Đã tích hợp / Integrated | C++ (Gi41) + 0.0.9 Công cụ gốc .exe / C++ (Gi41) + 0.0.9 original .exe |
-| [7.2 Fix All Character Mods (GB 16433)](https://gamebanana.com/tools/16433) | Gustav0, LeoTorreZ, SilentNightSound | CC BY-NC-ND 4.0 | Đã tích hợp / Integrated | C++ (Gi72) + 0.0.9 Công cụ gốc .exe / C++ (Gi72) + 0.0.9 original .exe |
-| [HSR 2.0 Fix (V2-a)](tools/honkai-star-rail/hsr-fix-2.0/INFO.md) | Petrascyll | Không có LICENSE | Tham khảo / Reference | chỉ có mã Python, chạy thủ công / Python only, run manually |
-| [DirectXTex texconv.exe](https://github.com/microsoft/DirectXTex) | Microsoft | MIT | Đi kèm / Bundled | nằm trong GamingFix.exe / packed inside GamingFix.exe |
+| [EndlesslyFlowering/ReShade_HDR_shaders](https://github.com/EndlesslyFlowering/ReShade_HDR_shaders) | EndlesslyFlowering | GPL-3.0 | Tham khảo / Reference | shader ReShade HDR (không đóng gói) / ReShade HDR shaders (not bundled) |
+| [QianMo/Unity-Shader-From-Scratch](https://github.com/QianMo/Unity-Shader-From-Scratch) | QianMo | Không có LICENSE | Tham khảo / Reference | tài liệu shader/render tham khảo / shader/rendering reference |
+| [Xiexe/Xiexes-Unity-Shaders](https://github.com/Xiexe/Xiexes-Unity-Shaders) | Xiexe | MIT | Tham khảo / Reference | tài liệu shader/render tham khảo / shader/rendering reference |
+| [crosire/reshade-shaders](https://github.com/crosire/reshade-shaders) | crosire | Không có LICENSE | Tham khảo / Reference | shader ReShade người dùng tự cài qua ReShade (không đóng gói) / ReShade shaders the user installs via ReShade (not bundled) |
+| [loyal37/loyaltools](https://github.com/loyal37/loyaltools) | loyal37 | GPL-3.0 | Tham khảo / Reference | tài liệu shader/render tham khảo / shader/rendering reference |
+| [prod80/prod80-ReShade-Repository](https://github.com/prod80/prod80-ReShade-Repository) | prod80 | MIT | Tham khảo / Reference | shader ReShade (không đóng gói) / ReShade shaders (not bundled) |
+| [taecg/ShaderReference](https://github.com/taecg/ShaderReference) | taecg | MIT | Tham khảo / Reference | tài liệu shader/render tham khảo / shader/rendering reference |
+| [zauonlok/renderer](https://github.com/zauonlok/renderer) | zauonlok | MIT | Tham khảo / Reference | tài liệu shader/render tham khảo / shader/rendering reference |
 
 ## Phần mềm đi kèm / Bundled software
 
@@ -85,6 +88,7 @@ Authors, licences and how each GitHub project / software is used by **Yomi-Game 
 | [XXMI Libs (3dmloader.dll, d3d11.dll)](https://github.com/SpectrumQT/XXMI-Libs-Package) | SpectrumQT (dựa trên 3Dmigoto của bo3b) | GPL-3.0 | Đi kèm / Bundled | tải lúc chạy từ Releases gốc / downloaded at runtime from upstream Releases |
 | [Gói importer GIMI/HIMI/SRMI/WWMI/ZZMI/EFMI](https://github.com/YomiHub-Project/Yomi-Game-Mod-Model-Importer) | SilentNightSound, leotorrez, SpectrumQT | GPL-3.0 (HIMI/SRMI: không có LICENSE) | Đi kèm / Bundled | tải lúc chạy từ Releases gốc (danh mục Yomi-Game-Mod-Model-Importer) / downloaded at runtime from upstream Releases (Yomi-Game-Mod-Model-Importer catalog) |
 | [Dữ liệu Genshin](https://github.com/tokafew420/genshin-impact-tools) | tokafew420 | MIT | Đi kèm / Bundled | dữ liệu Công cụ Genshin trên Yomi-Website / Genshin tools data hosted on Yomi-Website |
+| [Microsoft Edge WebView2 SDK (WebView2Loader.dll)](https://www.nuget.org/packages/Microsoft.Web.WebView2) | Microsoft | BSD-3-Clause | Đi kèm / Bundled | WebView2Loader.dll cạnh exe, nạp động (Win10+); Win7/8 mở trình duyệt ngoài / WebView2Loader.dll next to the exe, loaded dynamically (Win10+); Win7/8 open the system browser |
 
 ---
 *Sinh tự động bởi `tools_src/gen_credits.py` từ `docs/credits.json` (Yomi-Game-Mode).*
